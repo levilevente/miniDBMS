@@ -57,7 +57,7 @@ Because this is a networked application, you must run the components in the spec
 ### Step 1: Start the Server
 Run the backend entry point first. This opens the socket port and connects to Mongo.
 
-* **Class:** `Server.java`
+* **Class:** `ServerWindow.java`
 * **Action:** Run `main()` method.
 * **Status:** On the UI press start button.
 
