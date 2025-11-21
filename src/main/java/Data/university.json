@@ -1,0 +1,188 @@
+{
+  "name": "university",
+  "tables": [
+    {
+      "name": "disciplines",
+      "attributes": [
+        {
+          "name": "discid",
+          "type": "VARCHAR(5)",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "pkdiscid",
+          "fk": ""
+        },
+        {
+          "name": "dname",
+          "type": "VARCHAR(30)",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "",
+          "fk": ""
+        },
+        {
+          "name": "creditnr",
+          "type": "INT",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "",
+          "fk": ""
+        }
+      ]
+    },
+    {
+      "name": "specialization",
+      "attributes": [
+        {
+          "name": "specid",
+          "type": "VARCHAR(5)",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "pkspecid",
+          "fk": ""
+        },
+        {
+          "name": "specname",
+          "type": "VARCHAR(40)",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "",
+          "fk": ""
+        },
+        {
+          "name": "language",
+          "type": "VARCHAR(20)",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "",
+          "fk": ""
+        }
+      ]
+    },
+    {
+      "name": "groups",
+      "attributes": [
+        {
+          "name": "groupid",
+          "type": "INT",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "pkgroupid",
+          "fk": ""
+        },
+        {
+          "name": "specid",
+          "type": "VARCHAR(20)",
+          "refTable": "specialization",
+          "refCol": "specid",
+          "unique": false,
+          "index": [
+            "autofkgroupsspecid"
+          ],
+          "pk": "",
+          "fk": "autofk"
+        }
+      ]
+    },
+    {
+      "name": "students",
+      "attributes": [
+        {
+          "name": "studid",
+          "type": "INT",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "pkstudid",
+          "fk": ""
+        },
+        {
+          "name": "groupid",
+          "type": "INT",
+          "refTable": "groups",
+          "refCol": "groupid",
+          "unique": false,
+          "index": [
+            "autofkstudentsgroupid"
+          ],
+          "pk": "",
+          "fk": "autofk"
+        },
+        {
+          "name": "studname",
+          "type": "VARCHAR(20)",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "",
+          "fk": ""
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(20)",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "",
+          "fk": ""
+        }
+      ]
+    },
+    {
+      "name": "marks",
+      "attributes": [
+        {
+          "name": "studid",
+          "type": "INT",
+          "refTable": "students",
+          "refCol": "studid",
+          "unique": false,
+          "index": [
+            "autofkmarksstudid"
+          ],
+          "pk": "pk_sajat",
+          "fk": "autofk"
+        },
+        {
+          "name": "discid",
+          "type": "VARCHAR(20)",
+          "refTable": "disciplines",
+          "refCol": "discid",
+          "unique": false,
+          "index": [
+            "autofkmarksdiscid"
+          ],
+          "pk": "pk_sajat",
+          "fk": "autofk"
+        },
+        {
+          "name": "mark",
+          "type": "INT",
+          "refTable": "",
+          "refCol": "",
+          "unique": false,
+          "index": [],
+          "pk": "",
+          "fk": ""
+        }
+      ]
+    }
+  ]
+}
